@@ -37,7 +37,7 @@ typedef struct
 
 void ZFB_InitFB(ZFB_Device *dev); // Initializes the Framebuffer with the set Parameters inside the ZFB_Device struct
 void ZFB_DrawRect(ZFB_Devie dev, ZFB_Rect rect, ZFB_Color* color); // Draws an rectangle on given framebuffer device
-void ZFB_DrawBG(ZFB_Device, ZFB_Color*, ZFB_Texture* tex); // A fancy function for drawing the background using a big rect, can autodetect screen sizes
+void ZFB_DrawBG(ZFB_Device dev, ZFB_Color* color, ZFB_Texture* tex); // A fancy function for drawing the background using a big rect, can autodetect screen sizes
 ZFB_Texture* ZFB_LoadTexture(const char* texturePath); // Loads a texture into the memory, which can later also be unallocated using free(), make sure you don't forget to also free the texture path
 ```
 
