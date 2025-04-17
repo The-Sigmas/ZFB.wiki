@@ -12,6 +12,29 @@ void ZFB_ExitRawMode(void); // To exit it
 # Renderer
 
 ```C
+typedef struct
+{
+  char *path;
+  int fb;
+  uint8_t *fbp;
+  size_t screensize;
+} ZFB_Device;
+typedef struct
+{
+  uint8_t r,g,b;
+} ZFB_Color;
+typedef struct
+{
+  char *path;
+  int w, h;
+} ZFB_Texture;
+typedef struct
+{
+  int x, y,
+  w, h;
+  ZFB_Texture* texture;
+} ZFB_Rect;
+
 void ZFB_InitFB(ZFB_Device *dev); // Initializes the Framebuffer with the set Parameters inside the ZFB_Device struct
 void ZFB_DrawRect(ZFB_Devie dev, ZFB_Rect rect, ZFB_Color* color); // Draws an rectangle on given framebuffer device
 void ZFB_DrawBG(ZFB_Device, ZFB_Color*, ZFB_Texture* tex); // A fancy function for drawing the background using a big rect, can autodetect screen sizes
