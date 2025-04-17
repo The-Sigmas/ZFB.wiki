@@ -43,6 +43,30 @@ ZFB_Texture* ZFB_LoadTexture(const char* texturePath); // Loads a texture into t
 
 # Engine
 ```C
+typedef struct {
+    float x;
+    float y;
+} ZFB_Vector2;
+
+typedef struct {
+    ZFB_Vector2 position;
+    ZFB_Vector2 velocity;
+    ZFB_Vector2 acceleration;
+    float mass;
+    int affected_by_gravity;
+} ZFB_PhysicsBody;
+typedef struct {
+    int id;
+    ZFB_PhysicsBody physics;
+    int width, height;
+} ZFB_Entity;
+typedef struct
+{
+    float DAMPING;
+    float GRAVITY;
+    float MAX_VELOCITY;
+} ZFB_WorldPhysicsProperties;
+
 void ZFB_ApplyForce(ZFB_Entity *entity, ZFB_Vector2 force); // Applies a force to an Entity
 void ZFB_UpdatePhysics(ZFB_Entity *entity, float dt); // Use this inside a loop to basically "Commit" the updated physics, essentially just updates the position.
 int ZFB_CheckCollision(ZFB_Entity a, ZFB_Entity b); // Pretty self explanatory, returns 1 on collision and 0 on non collision
@@ -50,6 +74,20 @@ int ZFB_CheckCollision(ZFB_Entity a, ZFB_Entity b); // Pretty self explanatory, 
 
 # Events
 ```C
+typedef enum {
+    ZFB_EVENT_NONE = 0,
+    ZFB_EVENT_KEYDOWN,
+    ZFB_EVENT_KEYUP,
+    ZFB_EVENT_QUIT,
+} ZFB_EventType;
+typedef struct {
+    ZFB_EventType type;
+    union {
+        struct { int key_code; } key;
+    } data;
+} ZFB_Event;
+typedef void (*ZFB_EventCallback)(const ZFB_Event* event);
+
 void ZFB_EventInit(void); // Initializes the Eventsystem
 int ZFB_PushEvent(const ZFB_Event* event); // Pushes a new event in the Eventsystem
 int ZFB_PollEvent(ZFB_Event* event); // Puts event into a Queue
