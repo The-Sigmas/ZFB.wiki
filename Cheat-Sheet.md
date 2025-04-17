@@ -47,7 +47,6 @@ typedef struct {
     float x;
     float y;
 } ZFB_Vector2;
-
 typedef struct {
     ZFB_Vector2 position;
     ZFB_Vector2 velocity;
