@@ -2,11 +2,11 @@
 ```C
 void ZFB_Exit(ZFB_Device *dev); // Clean up the framebuffer junk, unallocate it. Does not Exit the program
 void ZFB_Print(const char* text); // For printing in raw mode, essentially just does an /r /n
-void ZFB_DInfo(); // Just a set of debugging info
+void ZFB_DInfo(void); // Just a set of debugging info
 
 // Linux
-void ZFB_RawMode(); // In case of being inside an TTY, you can set the terminal to Raw Mode
-void ZFB_ExitRawMode(); // To exit it
+void ZFB_RawMode(void); // In case of being inside an TTY, you can set the terminal to Raw Mode
+void ZFB_ExitRawMode(void); // To exit it
 ```
 
 # Renderer
@@ -27,5 +27,16 @@ int ZFB_CheckCollision(ZFB_Entity a, ZFB_Entity b); // Pretty self explanatory, 
 
 # Events
 ```C
+void ZFB_EventInit(void); // Initializes the Eventsystem
+int ZFB_PushEvent(const ZFB_Event* event); // Pushes a new event in the Eventsystem
+int ZFB_PollEvent(ZFB_Event* event); // Puts event into a Queue
+void ZFB_EventShutdown(void); // Shut down the Eventsystem
+```
 
+# Key Input
+```C
+void ZFB_InitInput(void); // Detects and opens the keyboard device
+void ZFB_CloseInput(void); // Closes the device
+void ZFB_ProcessKeyboard(void); // Reads events and pushes ZFB_Events
+int ZFB_IsKeyPressed(int key); // Returns whatever key is currently held down
 ```
