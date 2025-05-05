@@ -12,13 +12,25 @@ void ZFB_ExitRawMode(void); // To exit it
 # Renderer
 
 ```C
+//Windows
+typedef struct
+{
+  char *path;
+  uint32_t *fb;
+  unsigned int width, height;
+  HWND hwnd;
+  BITMAPINFO bmi;
+} ZFB_Device;
+//Linux
 typedef struct
 {
   char *path;
   int fb;
   uint8_t *fbp;
+  unsigned int width, height;
   size_t screensize;
 } ZFB_Device;
+
 typedef struct
 {
   uint8_t r,g,b;
@@ -39,6 +51,9 @@ void ZFB_InitFB(ZFB_Device *dev); // Initializes the Framebuffer with the set Pa
 void ZFB_DrawRect(ZFB_Devie dev, ZFB_Rect rect, ZFB_Color* color); // Draws an rectangle on given framebuffer device
 void ZFB_DrawBG(ZFB_Device dev, ZFB_Color* color, ZFB_Texture* tex); // A fancy function for drawing the background using a big rect, can autodetect screen sizes
 ZFB_Texture* ZFB_LoadTexture(const char* texturePath); // Loads a texture into the memory, which can later also be unallocated using free(), make sure you don't forget to also free the texture path
+//Windows
+void ZFB_Present(ZFB_Device dev); // "present" the framebuffer to the GDI window
+void ZFB_CreateWindow(ZFB_Device *dev, HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd); // let ZFB create your GDI window, though you can actually still do everything by yourself
 ```
 
 # Engine
