@@ -8,6 +8,6 @@ Development with the DRM is not supported yet, though development will start on 
 Support for *NIX/Like systems isn't being developed yet, though if you have `mmap` support with a direct Framebuffer device access, development might be possible.
 
 # Windows
-Windows support is still being worked at. Currently only supported in the dev build.
+**NOTE:** *Windows support is still experimental, in case of any bugs please leave an issue!*
 ## WinGDI
-Pretty straight forward, give your ZFB_Device "gdi" as a path and make sure your main function is `WinMain`
+Make sure to use the `ZFB_Present` function each render loop to "present" the framebuffer to the GDI window
